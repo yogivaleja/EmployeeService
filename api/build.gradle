@@ -1,8 +1,29 @@
 plugins {
+    id 'java'
     id 'project-conventions'
 }
 
+repositories {
+    mavenCentral()
+    maven { url "https://repo.spring.io/release" }  // needed for Spring Cloud
+}
+
+
 dependencies {
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // OpenFeign (fixed version)
+    implementation("org.springframework.cloud:spring-cloud-starter-openfeign:4.0.6")
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    annotationProcessor 'org.projectlombok:lombok:1.18.32'
+
+    testCompileOnly 'org.projectlombok:lombok:1.18.32'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.32'
+
+    // Tests
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
